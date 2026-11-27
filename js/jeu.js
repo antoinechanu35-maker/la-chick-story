@@ -279,6 +279,25 @@
     show("end");
   }
 
+  // Sécurité : si le navigateur a gardé en cache une ancienne page sans l'encadré d'indice, on le crée
+  function ensureHintBox() {
+    if ($("free-hint")) return;
+    const box = document.createElement("div");
+    box.className = "free-hint";
+    box.id = "free-hint";
+    box.hidden = true;
+    box.innerHTML = '<p class="free-hint__label">💡 Indice gratuit</p><p class="free-hint__text" id="free-hint-text"></p>';
+    $("guess-feedback").insertAdjacentElement("afterend", box);
+    if (!$("unveil-hint")) {
+      const u = document.createElement("p");
+      u.className = "unveil-hint";
+      u.id = "unveil-hint";
+      u.hidden = true;
+      box.insertAdjacentElement("afterend", u);
+    }
+  }
+  ensureHintBox();
+
   /* ---------- Événements ---------- */
   document.querySelectorAll("[data-rounds]").forEach((b) =>
     b.addEventListener("click", () => startGame(b.dataset.rounds === "all" ? "all" : Number(b.dataset.rounds))));
