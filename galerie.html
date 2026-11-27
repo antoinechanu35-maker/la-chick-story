@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie — La Chick Story</title>
+  <meta name="description" content="Les grands tableaux de l'histoire de France, rejoués par des poussins. Comparez l'œuvre originale et sa version poussin.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐣</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="hero__kicker">Musée imaginaire · Galerie permanente</p>
+    <h1 class="hero__title">La Chick Story</h1>
+    <p class="hero__lead">Les grands tableaux de l'histoire de France, rejoués par des poussins.
+      Ouvrez une œuvre, puis basculez entre l'original et sa version <em>poussintifiée</em>.</p>
+    <p class="hero__nav"><a class="btn btn--ghost" href="index.html">🎮 Retour au jeu</a></p>
+  </header>
+
+  <nav class="filters" aria-label="Filtrer par époque" id="filters"></nav>
+
+  <main>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+  </main>
+
+  <footer class="footer">
+    <p>Les œuvres originales sont dans le domaine public (via Wikimedia Commons).
+      Les versions poussin sont des réinterprétations générées par IA à partir de ces œuvres.</p>
+    <p>🐣 La Chick Story</p>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <button class="viewer__close" id="viewer-close" aria-label="Fermer">×</button>
+    <div class="viewer__layout">
+      <section class="stage-wrap">
+        <div class="controls">
+          <div class="mode" role="group" aria-label="Mode d'affichage">
+            <button class="mode__btn is-active" data-mode="toggle" type="button">Interrupteur</button>
+            <button class="mode__btn" data-mode="slider" type="button">Curseur avant / après</button>
+          </div>
+          <label class="switch" id="switch-wrap">
+            <span class="switch__label">Réel</span>
+            <input type="checkbox" id="switch" role="switch">
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb">🐣</span></span>
+            <span class="switch__label">Poussin</span>
+          </label>
+        </div>
+        <div class="stage" id="stage">
+          <div class="frame">
+            <img class="stage__img stage__img--real" id="img-real" alt="">
+            <div class="stage__chick" id="chick-layer">
+              <img class="stage__img--chick" id="img-chick" alt="">
+            </div>
+            <div class="stage__handle" id="handle" aria-hidden="true"><span>⇆</span></div>
+            <input class="stage__range" id="range" type="range" min="0" max="100" value="50"
+                   aria-label="Position du curseur entre l'original et la version poussin">
+          </div>
+          <p class="stage__pending" id="pending" hidden>🥚 Ce poussin est encore en train d'éclore…</p>
+        </div>
+      </section>
+      <article class="sheet">
+        <p class="sheet__meta" id="viewer-meta"></p>
+        <h2 class="sheet__title" id="viewer-title"></h2>
+        <p class="sheet__summary" id="viewer-summary"></p>
+
+        <h3>Le casting poussin</h3>
+        <ul class="cast" id="viewer-cast"></ul>
+
+        <div class="anecdote">
+          <h3>Le mot du poussin</h3>
+          <p id="viewer-anecdote"></p>
+        </div>
+
+        <h3>L'œuvre originale</h3>
+        <p class="source" id="viewer-source"></p>
+      </article>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

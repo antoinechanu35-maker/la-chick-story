@@ -32,7 +32,23 @@
     "images": {
       "reel": "images/reel/alesia.jpg",
       "poussin": "images/poussin/alesia.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "vercingetorix"
+      ],
+      [
+        "alesia"
+      ],
+      [
+        "reddition",
+        "gaulois"
+      ],
+      [
+        "guerre",
+        "gaules"
+      ]
+    ]
   },
   {
     "id": "clovis",
@@ -67,7 +83,12 @@
     "images": {
       "reel": "images/reel/clovis.jpg",
       "poussin": "images/poussin/clovis.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "clovis"
+      ]
+    ]
   },
   {
     "id": "poitiers",
@@ -102,7 +123,16 @@
     "images": {
       "reel": "images/reel/poitiers.jpg",
       "poussin": "images/poussin/poitiers.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "poitiers"
+      ],
+      [
+        "charles",
+        "martel"
+      ]
+    ]
   },
   {
     "id": "charlemagne",
@@ -137,7 +167,12 @@
     "images": {
       "reel": "images/reel/charlemagne.jpg",
       "poussin": "images/poussin/charlemagne.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "charlemagne"
+      ]
+    ]
   },
   {
     "id": "hastings",
@@ -172,7 +207,26 @@
     "images": {
       "reel": "images/reel/hastings.jpg",
       "poussin": "images/poussin/hastings.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "hastings"
+      ],
+      [
+        "conquete",
+        "angleterre"
+      ],
+      [
+        "guillaume",
+        "conquerant"
+      ],
+      [
+        "bayeux"
+      ],
+      [
+        "1066"
+      ]
+    ]
   },
   {
     "id": "bouvines",
@@ -207,7 +261,12 @@
     "images": {
       "reel": "images/reel/bouvines.jpg",
       "poussin": "images/poussin/bouvines.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "bouvines"
+      ]
+    ]
   },
   {
     "id": "jeanne",
@@ -242,7 +301,20 @@
     "images": {
       "reel": "images/reel/jeanne.jpg",
       "poussin": "images/poussin/jeanne.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "jeanne"
+      ],
+      [
+        "charles",
+        "vii"
+      ],
+      [
+        "charles",
+        "7"
+      ]
+    ]
   },
   {
     "id": "marignan",
@@ -277,7 +349,18 @@
     "images": {
       "reel": "images/reel/marignan.jpg",
       "poussin": "images/poussin/marignan.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "marignan"
+      ],
+      [
+        "marignano"
+      ],
+      [
+        "1515"
+      ]
+    ]
   },
   {
     "id": "henri4",
@@ -312,7 +395,17 @@
     "images": {
       "reel": "images/reel/henri4.jpg",
       "poussin": "images/poussin/henri4.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "henri",
+        "iv"
+      ],
+      [
+        "henri",
+        "4"
+      ]
+    ]
   },
   {
     "id": "academie",
@@ -347,7 +440,28 @@
     "images": {
       "reel": "images/reel/academie.jpg",
       "poussin": "images/poussin/academie.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "academie",
+        "sciences"
+      ],
+      [
+        "academie",
+        "royale"
+      ],
+      [
+        "colbert"
+      ],
+      [
+        "louis",
+        "xiv"
+      ],
+      [
+        "louis",
+        "14"
+      ]
+    ]
   },
   {
     "id": "jeu-de-paume",
@@ -382,7 +496,16 @@
     "images": {
       "reel": "images/reel/jeu-de-paume.jpg",
       "poussin": "images/poussin/jeu-de-paume.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "jeu",
+        "paume"
+      ],
+      [
+        "serment"
+      ]
+    ]
   },
   {
     "id": "bastille",
@@ -417,7 +540,16 @@
     "images": {
       "reel": "images/reel/bastille.jpg",
       "poussin": "images/poussin/bastille.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "bastille"
+      ],
+      [
+        "14",
+        "juillet"
+      ]
+    ]
   },
   {
     "id": "valmy",
@@ -452,7 +584,12 @@
     "images": {
       "reel": "images/reel/valmy.jpg",
       "poussin": "images/poussin/valmy.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "valmy"
+      ]
+    ]
   },
   {
     "id": "sacre",
@@ -491,7 +628,25 @@
     "images": {
       "reel": "images/reel/sacre.jpg",
       "poussin": "images/poussin/sacre.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "sacre",
+        "napoleon"
+      ],
+      [
+        "couronnement",
+        "napoleon"
+      ],
+      [
+        "sacre",
+        "empereur"
+      ],
+      [
+        "napoleon",
+        "josephine"
+      ]
+    ]
   },
   {
     "id": "austerlitz",
@@ -526,7 +681,12 @@
     "images": {
       "reel": "images/reel/austerlitz.jpg",
       "poussin": "images/poussin/austerlitz.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "austerlitz"
+      ]
+    ]
   },
   {
     "id": "russie",
@@ -561,7 +721,19 @@
     "images": {
       "reel": "images/reel/russie.jpg",
       "poussin": "images/poussin/russie.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "russie"
+      ],
+      [
+        "berezina"
+      ],
+      [
+        "retraite",
+        "moscou"
+      ]
+    ]
   },
   {
     "id": "meduse",
@@ -596,7 +768,15 @@
     "images": {
       "reel": "images/reel/meduse.jpg",
       "poussin": "images/poussin/meduse.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "meduse"
+      ],
+      [
+        "radeau"
+      ]
+    ]
   },
   {
     "id": "liberte",
@@ -631,7 +811,24 @@
     "images": {
       "reel": "images/reel/liberte.jpg",
       "poussin": "images/poussin/liberte.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "trois",
+        "glorieuses"
+      ],
+      [
+        "1830"
+      ],
+      [
+        "liberte",
+        "guidant"
+      ],
+      [
+        "juillet",
+        "1830"
+      ]
+    ]
   },
   {
     "id": "abolition",
@@ -666,7 +863,15 @@
     "images": {
       "reel": "images/reel/abolition.jpg",
       "poussin": "images/poussin/abolition.jpg"
-    }
+    },
+    "reponses": [
+      [
+        "abolition"
+      ],
+      [
+        "esclavage"
+      ]
+    ]
   },
   {
     "id": "versailles",
@@ -701,6 +906,24 @@
     "images": {
       "reel": "images/reel/versailles.jpg",
       "poussin": null
-    }
+    },
+    "reponses": [
+      [
+        "traite",
+        "versailles"
+      ],
+      [
+        "versailles",
+        "1919"
+      ],
+      [
+        "paix",
+        "1919"
+      ],
+      [
+        "galerie",
+        "glaces"
+      ]
+    ]
   }
 ]

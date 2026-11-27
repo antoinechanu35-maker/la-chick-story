@@ -3,83 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La Chick Story — L'histoire de France racontée par des poussins</title>
-  <meta name="description" content="Les grands tableaux de l'histoire de France, rejoués par des poussins. Comparez l'œuvre originale et sa version poussin.">
+  <title>La Chick Story — Le jeu : retrouve l'événement historique</title>
+  <meta name="description" content="Les grands tableaux de l'histoire de France ont été envahis par des poussins. Sauras-tu retrouver de quel événement il s'agit ?">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐣</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/jeu.css">
 </head>
 <body>
-  <header class="hero">
-    <p class="hero__kicker">Musée imaginaire · Galerie permanente</p>
-    <h1 class="hero__title">La Chick Story</h1>
-    <p class="hero__lead">Les grands tableaux de l'histoire de France, rejoués par des poussins.
-      Ouvrez une œuvre, puis basculez entre l'original et sa version <em>poussintifiée</em>.</p>
-  </header>
+  <!-- Écran d'accueil -->
+  <section class="screen screen--start" id="screen-start">
+    <header class="hero">
+      <p class="hero__kicker">Le jeu · Musée imaginaire</p>
+      <h1 class="hero__title">La Chick Story</h1>
+      <p class="hero__lead">Des poussins ont envahi les grands tableaux de l'histoire de France !
+        À toi de retrouver <strong>quel événement historique</strong> se cache derrière chaque œuvre.</p>
+    </header>
 
-  <nav class="filters" aria-label="Filtrer par époque" id="filters"></nav>
+    <div class="rules">
+      <div class="rule">
+        <span class="rule__pts">3 pts</span>
+        <p><strong>Tu connais la réponse ?</strong><br>Écris directement le nom de l'événement.</p>
+      </div>
+      <div class="rule">
+        <span class="rule__pts rule__pts--blue">1 pt</span>
+        <p><strong>Tu hésites ?</strong><br>Demande 4 propositions et choisis la bonne.</p>
+      </div>
+      <div class="rule">
+        <span class="rule__pts rule__pts--grey">0 pt</span>
+        <p><strong>Raté ou passé ?</strong><br>On te dévoile la réponse et le tableau original.</p>
+      </div>
+    </div>
 
-  <main>
-    <p class="count" id="count" aria-live="polite"></p>
-    <ul class="grid" id="grid"></ul>
-  </main>
+    <div class="start-actions">
+      <button class="btn btn--big" type="button" data-rounds="10">Partie rapide · 10 tableaux</button>
+      <button class="btn btn--big btn--blue" type="button" data-rounds="all" id="btn-full">Partie complète</button>
+    </div>
+    <p class="start-link"><a href="galerie.html">Ou visiter la galerie sans jouer →</a></p>
+  </section>
 
-  <footer class="footer">
-    <p>Les œuvres originales sont dans le domaine public (via Wikimedia Commons).
-      Les versions poussin sont des réinterprétations générées par IA à partir de ces œuvres.</p>
-    <p>🐣 La Chick Story</p>
-  </footer>
+  <!-- Écran de jeu -->
+  <section class="screen screen--play" id="screen-play" hidden>
+    <div class="topbar">
+      <a class="topbar__brand" href="index.html">🐣 La Chick Story</a>
+      <div class="topbar__progress">
+        <span id="round-label">Tableau 1 / 10</span>
+        <div class="bar"><div class="bar__fill" id="bar-fill"></div></div>
+      </div>
+      <div class="topbar__score"><span id="score">0</span> pts</div>
+    </div>
 
-  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
-    <button class="viewer__close" id="viewer-close" aria-label="Fermer">×</button>
-    <div class="viewer__layout">
-      <section class="stage-wrap">
-        <div class="controls">
-          <div class="mode" role="group" aria-label="Mode d'affichage">
-            <button class="mode__btn is-active" data-mode="toggle" type="button">Interrupteur</button>
-            <button class="mode__btn" data-mode="slider" type="button">Curseur avant / après</button>
-          </div>
-          <label class="switch" id="switch-wrap">
-            <span class="switch__label">Réel</span>
-            <input type="checkbox" id="switch" role="switch">
-            <span class="switch__track" aria-hidden="true"><span class="switch__thumb">🐣</span></span>
-            <span class="switch__label">Poussin</span>
-          </label>
-        </div>
-        <div class="stage" id="stage">
+    <div class="play">
+      <div class="play__art">
+        <div class="stage stage--game" id="stage">
           <div class="frame">
             <img class="stage__img stage__img--real" id="img-real" alt="">
             <div class="stage__chick" id="chick-layer">
-              <img class="stage__img--chick" id="img-chick" alt="">
+              <img class="stage__img--chick" id="img-chick" alt="Tableau mystère rejoué par des poussins">
             </div>
-            <div class="stage__handle" id="handle" aria-hidden="true"><span>⇆</span></div>
-            <input class="stage__range" id="range" type="range" min="0" max="100" value="50"
-                   aria-label="Position du curseur entre l'original et la version poussin">
           </div>
-          <p class="stage__pending" id="pending" hidden>🥚 Ce poussin est encore en train d'éclore…</p>
         </div>
-      </section>
-      <article class="sheet">
-        <p class="sheet__meta" id="viewer-meta"></p>
-        <h2 class="sheet__title" id="viewer-title"></h2>
-        <p class="sheet__summary" id="viewer-summary"></p>
+        <label class="switch switch--reveal" id="switch-wrap" hidden>
+          <span class="switch__label">Réel</span>
+          <input type="checkbox" id="switch" role="switch" checked>
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb">🐣</span></span>
+          <span class="switch__label">Poussin</span>
+        </label>
+      </div>
 
-        <h3>Le casting poussin</h3>
-        <ul class="cast" id="viewer-cast"></ul>
+      <div class="play__panel">
+        <!-- Phase question -->
+        <div id="phase-question">
+          <h2 class="q-title">Quel est cet événement historique ?</h2>
 
-        <div class="anecdote">
-          <h3>Le mot du poussin</h3>
-          <p id="viewer-anecdote"></p>
+          <form class="guess" id="guess-form" autocomplete="off">
+            <label class="sr-only" for="guess-input">Nom de l'événement</label>
+            <input class="guess__input" id="guess-input" type="text" placeholder="Ex. : la prise de…" maxlength="80">
+            <button class="btn" type="submit">Valider · 3 pts</button>
+          </form>
+          <p class="feedback feedback--bad" id="guess-feedback" hidden></p>
+
+          <div class="divider"><span>ou</span></div>
+
+          <button class="btn btn--blue btn--wide" type="button" id="btn-qcm">Voir 4 propositions · 1 pt</button>
+          <div class="qcm" id="qcm" hidden></div>
+
+          <button class="btn-link" type="button" id="btn-skip">Je passe</button>
         </div>
 
-        <h3>L'œuvre originale</h3>
-        <p class="source" id="viewer-source"></p>
-      </article>
+        <!-- Phase réponse -->
+        <div id="phase-answer" hidden>
+          <p class="verdict" id="verdict"></p>
+          <p class="answer__meta" id="answer-meta"></p>
+          <h2 class="answer__title" id="answer-title"></h2>
+          <p class="answer__summary" id="answer-summary"></p>
+          <div class="anecdote">
+            <h3>Le mot du poussin</h3>
+            <p id="answer-anecdote"></p>
+          </div>
+          <p class="source" id="answer-source"></p>
+          <button class="btn btn--wide" type="button" id="btn-next">Tableau suivant →</button>
+        </div>
+      </div>
     </div>
-  </dialog>
+  </section>
 
-  <script src="js/app.js"></script>
+  <!-- Écran de fin -->
+  <section class="screen screen--end" id="screen-end" hidden>
+    <div class="end">
+      <p class="hero__kicker">Fin de la partie</p>
+      <p class="end__emoji" id="end-emoji">🐣</p>
+      <h1 class="end__score"><span id="end-score">0</span> <small>/ <span id="end-max">0</span> points</small></h1>
+      <p class="end__msg" id="end-msg"></p>
+      <div class="start-actions">
+        <button class="btn btn--big" type="button" id="btn-replay">Rejouer</button>
+        <a class="btn btn--big btn--blue" href="galerie.html">Voir la galerie</a>
+      </div>
+      <h2 class="recap__title">Ton récapitulatif</h2>
+      <ol class="recap" id="recap"></ol>
+    </div>
+  </section>
+
+  <script src="js/jeu.js"></script>
 </body>
 </html>
