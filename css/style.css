@@ -412,3 +412,13 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 20px 60px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Formats différents : le cadre prend la taille de l'image affichée */
+.stage.is-mismatch.is-chick .stage__chick { position: static; opacity: 1; background: none; }
+.stage.is-mismatch.is-chick .stage__img--real { position: absolute; inset: 0; opacity: 0; }
+.stage.is-mismatch.is-chick .stage__img--chick {
+  width: auto; height: auto; max-width: 100%; max-height: calc(94vh - 120px); object-fit: initial;
+}
+@media (max-width: 900px) {
+  .stage.is-mismatch.is-chick .stage__img--chick { max-height: 60vh; }
+}

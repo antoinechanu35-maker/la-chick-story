@@ -246,3 +246,13 @@
   .topbar__brand { display: none; }
   .play__panel { padding: 22px; }
 }
+
+/* Formats différents : à la révélation, le cadre prend la taille de l'original */
+.stage--game.is-mismatch.is-real .stage__real { position: static; opacity: 1; background: none; }
+.stage--game.is-mismatch.is-real .frame > .stage__img { position: absolute; inset: 0; opacity: 0; }
+.stage--game.is-mismatch.is-real .stage__real img {
+  width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 220px); object-fit: initial;
+}
+@media (max-width: 900px) {
+  .stage--game.is-mismatch.is-real .stage__real img { max-height: 55vh; }
+}
