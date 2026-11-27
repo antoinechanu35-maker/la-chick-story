@@ -4,15 +4,18 @@ Les grands tableaux de l'histoire de France, rejoués par des poussins.
 
 ## Le jeu (`index.html`)
 
-Un tableau poussintifié s'affiche : il faut retrouver l'événement historique.
+Un tableau poussintifié s'affiche : il faut retrouver l'événement historique. Barème sur 5 points :
 
-- **3 points** : écrire directement le nom de l'événement (une seule tentative, fautes de frappe tolérées).
-- **1 point** : demander 4 propositions et choisir la bonne (aussi possible après une réponse écrite fausse).
-- **0 point** : mauvaise proposition ou « Je passe ».
+- **5 points** : bon nom écrit du premier coup, en ne voyant que les poussins.
+- **4 points** : bon nom écrit au 2e essai, toujours avec les poussins.
+- **2 points** : bon nom écrit au 2e essai, après avoir « dépoussiné » le tableau (après une première erreur, un interrupteur permet de révéler les vrais personnages).
+- **1 point** : bonne réponse parmi 4 propositions (QCM, possible à tout moment).
+- **0 point** : deux essais écrits ratés puis « Je passe », ou mauvaise proposition au QCM.
 
-Après chaque manche, on découvre la réponse, le tableau original (interrupteur Réel / Poussin) et l'anecdote.
-À la fin : le score sur le maximum possible (3 points × nombre de tableaux) et un récapitulatif.
+Les fautes de frappe sont tolérées. Après chaque manche, on découvre la réponse, le tableau original et l'anecdote.
+À la fin : le score sur le maximum possible (5 points × nombre de tableaux) et un récapitulatif.
 Deux formats : partie rapide (10 tableaux tirés au hasard) ou partie complète.
+Le barème se règle en haut de `js/jeu.js` (constantes `PTS` et `MAX_TRIES`).
 
 ## La galerie (`galerie.html`)
 

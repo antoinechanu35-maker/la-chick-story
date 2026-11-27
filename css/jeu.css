@@ -42,9 +42,9 @@
 /* ---------- Accueil ---------- */
 .rules {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
-  max-width: 900px;
+  max-width: 1000px;
   margin: 8px auto 32px;
   padding: 0 20px;
 }
@@ -68,6 +68,22 @@
 }
 .rule__pts--blue { background: var(--blue-100); }
 .rule__pts--grey { background: #eceff3; }
+.rules__note { text-align: center; color: var(--ink-soft); margin: -16px 20px 28px; }
+.unveil-hint {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  background: var(--yellow-50);
+  border: 2px dashed var(--yellow-300);
+  border-radius: 14px;
+  line-height: 1.5;
+}
+/* Interrupteur « dépoussiner » pendant la question : on le met en avant */
+.switch.is-unveil {
+  background: var(--yellow-50);
+  border: 2px dashed var(--yellow-300);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
 .start-actions {
   display: flex;
   flex-wrap: wrap;
@@ -237,8 +253,8 @@
   background: #eceff3;
   white-space: nowrap;
 }
-.recap__pts--3 { background: var(--yellow-300); }
-.recap__pts--1 { background: var(--blue-100); }
+.recap__pts--top { background: var(--yellow-300); }
+.recap__pts--ok { background: var(--blue-100); }
 
 @media (max-width: 900px) {
   .play { grid-template-columns: 1fr; }

@@ -1,6 +1,12 @@
 (() => {
-  const PTS_NAME = 3; // bonne réponse écrite
-  const PTS_QCM = 1;  // bonne réponse avec les 4 propositions
+  // Barème sur 5 points
+  const PTS = {
+    first: 5,    // trouvé du 1er coup, avec les poussins
+    second: 4,   // trouvé au 2e essai, avec les poussins
+    unveiled: 2, // trouvé au 2e essai, après avoir dépoussiné le tableau
+    qcm: 1,      // trouvé avec les 4 propositions
+  };
+  const MAX_TRIES = 2; // essais écrits par tableau
 
   const $ = (id) => document.getElementById(id);
   const screens = { start: $("screen-start"), play: $("screen-play"), end: $("screen-end") };
@@ -15,6 +21,8 @@
   let score = 0;
   let history = [];    // { event, points, how }
   let usedQcm = false;
+  let tries = 0;        // essais écrits ratés sur ce tableau
+  let unveiled = false; // le joueur a dépoussiné le tableau
   let lastRounds = 10;
 
   /* ---------- Utilitaires ---------- */
@@ -90,6 +98,8 @@
   function showRound() {
     const e = rounds[idx];
     usedQcm = false;
+    tries = 0;
+    unveiled = false;
     $("round-label").textContent = `Tableau ${idx + 1} / ${rounds.length}`;
     $("bar-fill").style.width = `${(idx / rounds.length) * 100}%`;
 
@@ -108,6 +118,9 @@
     input.disabled = false;
     $("guess-form").querySelector("button").disabled = false;
     $("guess-feedback").hidden = true;
+    $("unveil-hint").hidden = true;
+    $("switch-wrap").classList.remove("is-unveil");
+    updateGuessLabel();
     $("btn-qcm").hidden = false;
     $("qcm").hidden = true;
     $("qcm").innerHTML = "";
@@ -120,15 +133,45 @@
     const value = input.value.trim();
     if (!value) { input.focus(); return; }
     if (isCorrect(value, e)) {
-      finishRound(PTS_NAME, "trouvé directement");
+      if (tries === 0) finishRound(PTS.first, "trouvé du 1er coup");
+      else if (unveiled) finishRound(PTS.unveiled, "trouvé après dépoussinage");
+      else finishRound(PTS.second, "trouvé au 2e essai");
+      return;
+    }
+    tries += 1;
+    const fb = $("guess-feedback");
+    fb.hidden = false;
+    if (tries < MAX_TRIES) {
+      // 2e essai possible, et on propose de dépoussiner le tableau
+      fb.textContent = `« ${value} » : ce n'est pas ça… Il te reste un essai.`;
+      $("unveil-hint").hidden = false;
+      $("switch-wrap").classList.add("is-unveil");
+      $("switch-wrap").hidden = false;
+      input.value = "";
+      updateGuessLabel();
+      input.focus({ preventScroll: true });
     } else {
-      // Une seule tentative écrite : ensuite, il reste le QCM
+      fb.textContent = `« ${value} » : toujours pas… Plus d'essai écrit : choisis parmi les 4 propositions ou passe.`;
       input.disabled = true;
       $("guess-form").querySelector("button").disabled = true;
-      const fb = $("guess-feedback");
-      fb.textContent = `« ${value} » : ce n'est pas ça… Il te reste les 4 propositions pour gagner 1 point.`;
-      fb.hidden = false;
-      openQcm();
+      $("unveil-hint").hidden = true;
+    }
+  }
+
+  function updateGuessLabel() {
+    const pts = tries === 0 ? PTS.first : unveiled ? PTS.unveiled : PTS.second;
+    $("guess-form").querySelector("button").textContent = `Valider · ${pts} pts`;
+    $("unveil-hint").textContent = unveiled
+      ? `Tableau dépoussiné : ton 2e essai vaut ${PTS.unveiled} pts.`
+      : `Besoin d'aide ? Dépoussine le tableau pour voir les vrais personnages, mais ton 2e essai ne vaudra plus que ${PTS.unveiled} pts (au lieu de ${PTS.second}).`;
+  }
+
+  function onSwitch() {
+    stage.classList.toggle("is-real", !sw.checked);
+    // Pendant la question, dépoussiner coûte des points (une seule fois)
+    if (!sw.checked && !$("phase-question").hidden && !unveiled) {
+      unveiled = true;
+      updateGuessLabel();
     }
   }
 
@@ -138,6 +181,8 @@
     const e = rounds[idx];
     input.disabled = true;
     $("guess-form").querySelector("button").disabled = true;
+    $("guess-feedback").hidden = true;
+    $("unveil-hint").hidden = true;
     $("btn-qcm").hidden = true;
     const others = shuffle(all.filter((x) => x.id !== e.id)).slice(0, 3);
     const options = shuffle([e, ...others]);
@@ -157,7 +202,7 @@
       if (o.dataset.id === e.id) o.classList.add("is-right");
     });
     if (!right) b.classList.add("is-wrong");
-    setTimeout(() => finishRound(right ? PTS_QCM : 0, right ? "avec les propositions" : "mauvaise proposition"), 700);
+    setTimeout(() => finishRound(right ? PTS.qcm : 0, right ? "avec les propositions" : "mauvaise proposition"), 700);
   }
 
   function finishRound(points, how) {
@@ -174,11 +219,11 @@
     }
 
     const verdict = $("verdict");
-    if (points === PTS_NAME) {
-      verdict.textContent = `🏆 Bravo ! +${PTS_NAME} points`;
+    if (points === PTS.first) {
+      verdict.textContent = `🏆 Du premier coup ! +${points} points`;
       verdict.className = "verdict verdict--top";
-    } else if (points === PTS_QCM) {
-      verdict.textContent = `👍 Bien joué ! +${PTS_QCM} point`;
+    } else if (points > 0) {
+      verdict.textContent = `👍 Bien joué ! +${points} point${points > 1 ? "s" : ""}`;
       verdict.className = "verdict verdict--ok";
     } else {
       verdict.textContent = "🥚 Raté… 0 point";
@@ -197,6 +242,7 @@
     $("phase-question").hidden = true;
     $("phase-answer").hidden = false;
     $("switch-wrap").hidden = false;
+    $("switch-wrap").classList.remove("is-unveil");
     $("bar-fill").style.width = `${((idx + 1) / rounds.length) * 100}%`;
     $("btn-next").focus({ preventScroll: true });
   }
@@ -208,7 +254,7 @@
   }
 
   function endGame() {
-    const max = rounds.length * PTS_NAME;
+    const max = rounds.length * PTS.first;
     const ratio = score / max;
     $("end-score").textContent = score;
     $("end-max").textContent = max;
@@ -224,7 +270,7 @@
       <li>
         <img src="${esc(h.event.images.poussin)}" alt="">
         <span class="recap__name">${esc(h.event.titre)}<span class="recap__how">${esc(h.event.dateAffichee)} · ${esc(h.how)}</span></span>
-        <span class="recap__pts recap__pts--${h.points}">${h.points} pt${h.points > 1 ? "s" : ""}</span>
+        <span class="recap__pts recap__pts--${h.points >= PTS.second ? "top" : h.points > 0 ? "ok" : "ko"}">${h.points} pt${h.points > 1 ? "s" : ""}</span>
       </li>`).join("");
     show("end");
   }
@@ -238,7 +284,7 @@
   $("btn-skip").addEventListener("click", () => finishRound(0, "passé"));
   $("btn-next").addEventListener("click", next);
   $("btn-replay").addEventListener("click", () => startGame(lastRounds));
-  sw.addEventListener("change", () => stage.classList.toggle("is-real", !sw.checked));
+  sw.addEventListener("change", onSwitch);
 
   (window.EVENEMENTS ? Promise.resolve(window.EVENEMENTS) : fetch("data/evenements.json").then((r) => r.json()))
     .then((data) => {

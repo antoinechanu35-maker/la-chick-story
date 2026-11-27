@@ -24,18 +24,23 @@
 
     <div class="rules">
       <div class="rule">
-        <span class="rule__pts">3 pts</span>
-        <p><strong>Tu connais la réponse ?</strong><br>Écris directement le nom de l'événement.</p>
+        <span class="rule__pts">5 pts</span>
+        <p><strong>Du premier coup</strong><br>Écris le nom de l'événement en ne voyant que les poussins.</p>
+      </div>
+      <div class="rule">
+        <span class="rule__pts">4 pts</span>
+        <p><strong>Au 2e essai</strong><br>Raté une fois ? Tu as droit à un second essai écrit.</p>
+      </div>
+      <div class="rule">
+        <span class="rule__pts rule__pts--blue">2 pts</span>
+        <p><strong>Après dépoussinage</strong><br>Avant ton 2e essai, tu peux révéler les vrais personnages.</p>
       </div>
       <div class="rule">
         <span class="rule__pts rule__pts--blue">1 pt</span>
-        <p><strong>Tu hésites ?</strong><br>Demande 4 propositions et choisis la bonne.</p>
-      </div>
-      <div class="rule">
-        <span class="rule__pts rule__pts--grey">0 pt</span>
-        <p><strong>Raté ou passé ?</strong><br>On te dévoile la réponse et le tableau original.</p>
+        <p><strong>Avec le QCM</strong><br>Demande 4 propositions et choisis la bonne.</p>
       </div>
     </div>
+    <p class="rules__note">Mauvaise proposition ou « Je passe » : 0 point, et on te dévoile la réponse.</p>
 
     <div class="start-actions">
       <button class="btn btn--big" type="button" data-rounds="10">Partie rapide · 10 tableaux</button>
@@ -81,9 +86,10 @@
           <form class="guess" id="guess-form" autocomplete="off">
             <label class="sr-only" for="guess-input">Nom de l'événement</label>
             <input class="guess__input" id="guess-input" type="text" placeholder="Ex. : la prise de…" maxlength="80">
-            <button class="btn" type="submit">Valider · 3 pts</button>
+            <button class="btn" type="submit">Valider · 5 pts</button>
           </form>
           <p class="feedback feedback--bad" id="guess-feedback" hidden></p>
+          <p class="unveil-hint" id="unveil-hint" hidden></p>
 
           <div class="divider"><span>ou</span></div>
 
