@@ -58,6 +58,17 @@
     return event.reponses.some((group) => group.every((kw) => words.some((w) => wordMatches(w, kw))));
   }
 
+  // Si l'original et la version poussin n'ont pas le même format, on évite de rogner l'image
+  function checkRatio(stageEl, a, b) {
+    stageEl.classList.remove("is-mismatch");
+    const test = () => {
+      if (!a.naturalWidth || !b.naturalWidth) return;
+      const ra = a.naturalWidth / a.naturalHeight, rb = b.naturalWidth / b.naturalHeight;
+      stageEl.classList.toggle("is-mismatch", Math.abs(ra - rb) / ra > 0.1);
+    };
+    [a, b].forEach((img) => { if (img.complete) test(); else img.addEventListener("load", test, { once: true }); });
+  }
+
   function show(name) {
     Object.entries(screens).forEach(([k, el]) => { el.hidden = k !== name; });
     window.scrollTo({ top: 0 });
@@ -88,6 +99,8 @@
     stage.classList.remove("is-real");
     $("switch-wrap").hidden = true;
     sw.checked = true;
+
+    checkRatio(stage, $("img-chick"), $("img-real"));
 
     $("phase-question").hidden = false;
     $("phase-answer").hidden = true;

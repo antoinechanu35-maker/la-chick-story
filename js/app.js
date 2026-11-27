@@ -26,6 +26,17 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const eraLabel = (id) => (ERAS.find((e) => e.id === id) || {}).label || "";
 
+  // Si l'original et la version poussin n'ont pas le même format, on évite de rogner l'image
+  function checkRatio(stageEl, a, b) {
+    stageEl.classList.remove("is-mismatch");
+    const test = () => {
+      if (!a.naturalWidth || !b.naturalWidth) return;
+      const ra = a.naturalWidth / a.naturalHeight, rb = b.naturalWidth / b.naturalHeight;
+      stageEl.classList.toggle("is-mismatch", Math.abs(ra - rb) / ra > 0.1);
+    };
+    [a, b].forEach((img) => { if (img.complete) test(); else img.addEventListener("load", test, { once: true }); });
+  }
+
   function renderFilters() {
     filters.innerHTML = ERAS.map((e) =>
       `<button type="button" class="chip${e.id === era ? " is-active" : ""}" data-era="${e.id}" aria-pressed="${e.id === era}">${esc(e.label)}</button>`
@@ -89,6 +100,7 @@
       `<em>${esc(o.titre)}</em>, ${esc(o.artiste)}, ${esc(o.date)}.<br>${esc(o.lieuConservation)}.<br>` +
       `Domaine public — <a href="${esc(o.source)}" target="_blank" rel="noopener">voir sur Wikimedia Commons</a>.`;
 
+    checkRatio(stage, imgReal, imgChick);
     sw.checked = false;
     range.value = 50;
     setPos(50);

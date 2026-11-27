@@ -131,9 +131,18 @@
 }
 .stage--game { width: 100%; }
 .stage--game .stage__img { max-height: calc(100vh - 220px); }
-/* Pendant la question, on ne montre que la version poussin */
-.stage--game .stage__chick { opacity: 1; }
-.stage--game.is-real .stage__chick { opacity: 0; }
+/* L'original se superpose à la version poussin quand on bascule sur « Réel » */
+.stage__real {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .5s ease;
+  background: var(--blue-50);
+  pointer-events: none;
+}
+.stage__real img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.stage.is-mismatch .stage__real img { object-fit: contain; }
+.stage--game.is-real .stage__real { opacity: 1; }
 
 .play__panel {
   background: #fff;

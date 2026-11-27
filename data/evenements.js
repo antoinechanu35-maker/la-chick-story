@@ -906,7 +906,7 @@ window.EVENEMENTS = [
     "anecdote": "Ils ont signé avec une plume. Pour une fois, les poussins n'ont pas porté plainte.",
     "images": {
       "reel": "images/reel/versailles.jpg",
-      "poussin": null
+      "poussin": "images/poussin/versailles.jpg"
     },
     "reponses": [
       [
