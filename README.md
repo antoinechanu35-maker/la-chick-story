@@ -46,3 +46,8 @@ python3 -m http.server 8000
 ```
 
 puis ouvrir http://localhost:8000.
+
+## Mettre à jour sans problème de cache
+
+Les fichiers CSS, JS et de données sont appelés avec un numéro de version (`?v=...`) dans `index.html` et `galerie.html`.
+Après une modification, change ce numéro dans les deux pages pour que les navigateurs rechargent les nouveaux fichiers.
