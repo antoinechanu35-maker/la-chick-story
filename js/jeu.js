@@ -119,6 +119,7 @@
     $("guess-form").querySelector("button").disabled = false;
     $("guess-feedback").hidden = true;
     $("unveil-hint").hidden = true;
+    $("free-hint").hidden = true;
     $("switch-wrap").classList.remove("is-unveil");
     updateGuessLabel();
     $("btn-qcm").hidden = false;
@@ -144,6 +145,9 @@
     if (tries < MAX_TRIES) {
       // 2e essai possible, et on propose de dépoussiner le tableau
       fb.textContent = `« ${value} » : ce n'est pas ça… Il te reste un essai.`;
+      // Indice gratuit après la première erreur
+      $("free-hint-text").textContent = e.indice;
+      $("free-hint").hidden = false;
       $("unveil-hint").hidden = false;
       $("switch-wrap").classList.add("is-unveil");
       $("switch-wrap").hidden = false;

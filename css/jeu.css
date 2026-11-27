@@ -272,3 +272,16 @@
 @media (max-width: 900px) {
   .stage--game.is-mismatch.is-real .stage__real img { max-height: 55vh; }
 }
+
+/* Indice gratuit */
+.free-hint {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  background: var(--blue-50);
+  border: 2px solid var(--blue-300);
+  border-radius: 14px;
+  animation: hint-in .35s ease;
+}
+.free-hint__label { margin: 0 0 4px; font-weight: 700; color: var(--blue-500); }
+.free-hint__text { margin: 0; line-height: 1.5; }
+@keyframes hint-in { from { opacity: 0; transform: translateY(-6px); } }

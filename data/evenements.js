@@ -49,7 +49,8 @@ window.EVENEMENTS = [
         "guerre",
         "gaules"
       ]
-    ]
+    ],
+    "indice": "Ier siècle av. J.-C. — Après un long siège, un chef gaulois rend les armes à un général romain."
   },
   {
     "id": "clovis",
@@ -89,7 +90,8 @@ window.EVENEMENTS = [
       [
         "clovis"
       ]
-    ]
+    ],
+    "indice": "Fin du Ve siècle — À Reims, un roi franc devient chrétien grâce à l'évêque Remi."
   },
   {
     "id": "poitiers",
@@ -133,7 +135,8 @@ window.EVENEMENTS = [
         "charles",
         "martel"
       ]
-    ]
+    ],
+    "indice": "VIIIe siècle — Un maire du palais surnommé « le Marteau » arrête une armée venue d'al-Andalus."
   },
   {
     "id": "charlemagne",
@@ -173,7 +176,8 @@ window.EVENEMENTS = [
       [
         "charlemagne"
       ]
-    ]
+    ],
+    "indice": "Tout juste en l'an 800 — Le jour de Noël, à Rome, le pape pose une couronne impériale sur la tête du roi des Francs."
   },
   {
     "id": "hastings",
@@ -227,7 +231,8 @@ window.EVENEMENTS = [
       [
         "1066"
       ]
-    ]
+    ],
+    "indice": "XIe siècle — Un duc de Normandie traverse la Manche et devient roi de l'autre côté. Une broderie de 70 mètres raconte l'histoire."
   },
   {
     "id": "bouvines",
@@ -267,7 +272,8 @@ window.EVENEMENTS = [
       [
         "bouvines"
       ]
-    ]
+    ],
+    "indice": "XIIIe siècle — Un dimanche d'été, près de Lille, un roi capétien bat l'empereur germanique et ses alliés."
   },
   {
     "id": "jeanne",
@@ -315,7 +321,8 @@ window.EVENEMENTS = [
         "charles",
         "7"
       ]
-    ]
+    ],
+    "indice": "XVe siècle — En pleine guerre de Cent Ans, une jeune femme en armure assiste au sacre du roi à Reims."
   },
   {
     "id": "marignan",
@@ -361,7 +368,8 @@ window.EVENEMENTS = [
       [
         "1515"
       ]
-    ]
+    ],
+    "indice": "XVIe siècle — La date la plus célèbre de l'école : un jeune roi bat les mercenaires suisses en Italie."
   },
   {
     "id": "henri4",
@@ -406,7 +414,8 @@ window.EVENEMENTS = [
         "henri",
         "4"
       ]
-    ]
+    ],
+    "indice": "Fin du XVIe siècle — Un roi qui aurait dit « Paris vaut bien une messe » entre enfin dans sa capitale."
   },
   {
     "id": "academie",
@@ -462,7 +471,8 @@ window.EVENEMENTS = [
         "louis",
         "14"
       ]
-    ]
+    ],
+    "indice": "XVIIe siècle — Le Roi-Soleil reçoit les savants d'une institution créée par son ministre."
   },
   {
     "id": "jeu-de-paume",
@@ -506,7 +516,8 @@ window.EVENEMENTS = [
       [
         "serment"
       ]
-    ]
+    ],
+    "indice": "1789 — Les députés du tiers état jurent de ne pas se séparer avant d'avoir donné une Constitution à la France."
   },
   {
     "id": "bastille",
@@ -550,7 +561,8 @@ window.EVENEMENTS = [
         "14",
         "juillet"
       ]
-    ]
+    ],
+    "indice": "1789 — Le peuple de Paris prend d'assaut une forteresse-prison. Le jour est devenu la fête nationale."
   },
   {
     "id": "valmy",
@@ -590,7 +602,8 @@ window.EVENEMENTS = [
       [
         "valmy"
       ]
-    ]
+    ],
+    "indice": "1792 — Autour d'un moulin, l'armée de la Révolution arrête les Prussiens. Le lendemain, la République est proclamée."
   },
   {
     "id": "sacre",
@@ -647,7 +660,8 @@ window.EVENEMENTS = [
         "napoleon",
         "josephine"
       ]
-    ]
+    ],
+    "indice": "1804 — Dans la cathédrale Notre-Dame, un empereur se couronne lui-même devant le pape."
   },
   {
     "id": "austerlitz",
@@ -687,7 +701,8 @@ window.EVENEMENTS = [
       [
         "austerlitz"
       ]
-    ]
+    ],
+    "indice": "1805 — On l'appelle « la bataille des Trois Empereurs ». Elle a lieu un an jour pour jour après un couronnement."
   },
   {
     "id": "russie",
@@ -734,7 +749,8 @@ window.EVENEMENTS = [
         "retraite",
         "moscou"
       ]
-    ]
+    ],
+    "indice": "1812 — Après l'incendie de Moscou, la Grande Armée doit rentrer à pied en plein hiver."
   },
   {
     "id": "meduse",
@@ -777,7 +793,8 @@ window.EVENEMENTS = [
       [
         "radeau"
       ]
-    ]
+    ],
+    "indice": "1816 — Après le naufrage d'une frégate, des survivants dérivent treize jours sur l'océan."
   },
   {
     "id": "liberte",
@@ -829,7 +846,8 @@ window.EVENEMENTS = [
         "juillet",
         "1830"
       ]
-    ]
+    ],
+    "indice": "XIXe siècle — Trois journées de barricades à Paris chassent le roi Charles X."
   },
   {
     "id": "abolition",
@@ -872,7 +890,8 @@ window.EVENEMENTS = [
       [
         "esclavage"
       ]
-    ]
+    ],
+    "indice": "1848 — Sous l'impulsion de Victor Schœlcher, la IIe République met fin à une grande injustice dans les colonies."
   },
   {
     "id": "versailles",
@@ -925,6 +944,7 @@ window.EVENEMENTS = [
         "galerie",
         "glaces"
       ]
-    ]
+    ],
+    "indice": "Début du XXe siècle — Dans un célèbre château près de Paris, l'Allemagne signe la paix qui clôt la Première Guerre mondiale."
   }
 ];

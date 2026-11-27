@@ -7,7 +7,7 @@ Les grands tableaux de l'histoire de France, rejoués par des poussins.
 Un tableau poussintifié s'affiche : il faut retrouver l'événement historique. Barème sur 5 points :
 
 - **5 points** : bon nom écrit du premier coup, en ne voyant que les poussins.
-- **4 points** : bon nom écrit au 2e essai, toujours avec les poussins.
+- **4 points** : bon nom écrit au 2e essai, toujours avec les poussins. Après la première erreur, un **indice gratuit** s'affiche (siècle et petite phrase), sans coût en points.
 - **2 points** : bon nom écrit au 2e essai, après avoir « dépoussiné » le tableau (après une première erreur, un interrupteur permet de révéler les vrais personnages).
 - **1 point** : bonne réponse parmi 4 propositions (QCM, possible à tout moment).
 - **0 point** : deux essais écrits ratés puis « Je passe », ou mauvaise proposition au QCM.
@@ -34,7 +34,8 @@ Toutes les œuvres en version originale ou poussin, avec un interrupteur ou un c
 ## Ajouter un événement
 
 1. Ajouter l'original dans `images/reel/` et la version poussin dans `images/poussin/`, sous le même nom (`mon-evenement.jpg`).
-2. Ajouter une entrée dans `data/evenements.json` en copiant une entrée existante. Champs : `id`, `titre`, `annee` (pour le tri, négatif avant J.-C.), `dateAffichee`, `epoque` (`antiquite`, `moyen-age`, `temps-modernes`, `revolution-empire`, `xix-xx`), `lieu`, `resume`, `oeuvre`, `casting`, `anecdote`, `images`, `reponses`.
+2. Ajouter une entrée dans `data/evenements.json` en copiant une entrée existante. Champs : `id`, `titre`, `annee` (pour le tri, négatif avant J.-C.), `dateAffichee`, `epoque` (`antiquite`, `moyen-age`, `temps-modernes`, `revolution-empire`, `xix-xx`), `lieu`, `resume`, `oeuvre`, `casting`, `anecdote`, `indice`, `images`, `reponses`.
+   `indice` est l'indice gratuit affiché après la première erreur : il ne doit pas contenir les mots-clés de la réponse.
    `reponses` liste les réponses acceptées dans le jeu : chaque groupe de mots-clés (sans accents, en minuscules) suffit s'ils sont tous présents. Exemple : `[["sacre","napoleon"],["couronnement","napoleon"]]`.
 3. Si la version poussin n'existe pas encore, mettre `"poussin": null` : la galerie affiche « encore en train d'éclore » et le jeu ignore ce tableau (il reste proposé comme mauvaise réponse dans les QCM).
 
