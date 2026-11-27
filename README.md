@@ -24,6 +24,7 @@ Toutes les œuvres en version originale ou poussin, avec un interrupteur ou un c
 - `galerie.html`, `js/app.js` : la galerie
 - `css/style.css` : styles communs (HTML/CSS/JS, sans dépendance ni étape de build)
 - `data/evenements.json` : la base de données des événements
+- `data/evenements.js` : la même base en JavaScript, pour que le site marche aussi en ouvrant `index.html` directement depuis l'ordinateur. Si tu modifies le JSON, mets aussi ce fichier à jour (même contenu, précédé de `window.EVENEMENTS = `).
 - `images/reel/<id>.jpg` : les œuvres originales (domaine public, Wikimedia Commons)
 - `images/poussin/<id>.jpg` : les versions poussin (générées avec Nano Banana 2.1 sur Magnific)
 

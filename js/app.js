@@ -121,8 +121,7 @@
     if (ev.key === " " && ev.target === document.body) { ev.preventDefault(); sw.checked = !sw.checked; applyToggle(); }
   });
 
-  fetch("data/evenements.json")
-    .then((r) => r.json())
+  (window.EVENEMENTS ? Promise.resolve(window.EVENEMENTS) : fetch("data/evenements.json").then((r) => r.json()))
     .then((data) => {
       events = data.sort((a, b) => a.annee - b.annee);
       renderFilters();

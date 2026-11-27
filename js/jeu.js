@@ -227,8 +227,7 @@
   $("btn-replay").addEventListener("click", () => startGame(lastRounds));
   sw.addEventListener("change", () => stage.classList.toggle("is-real", !sw.checked));
 
-  fetch("data/evenements.json")
-    .then((r) => r.json())
+  (window.EVENEMENTS ? Promise.resolve(window.EVENEMENTS) : fetch("data/evenements.json").then((r) => r.json()))
     .then((data) => {
       all = data;
       playable = data.filter((e) => e.images.poussin);
